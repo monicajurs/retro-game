@@ -35,7 +35,6 @@ class SuperKiroWorld {
         // Initialize game objects
         this.initPlayer();
         this.initLevel();
-        this.initCollectibles();
         
         // Input handling
         this.keys = {};
@@ -61,47 +60,132 @@ class SuperKiroWorld {
     }
     
     initLevel() {
-        // Platform data: {x, y, width, height}
-        this.platforms = [
-            // Ground platforms
-            {x: 0, y: 350, width: 200, height: 50},
-            {x: 250, y: 350, width: 150, height: 50},
-            {x: 450, y: 350, width: 200, height: 50},
-            {x: 700, y: 350, width: 150, height: 50},
-            {x: 900, y: 350, width: 200, height: 50},
-            
-            // Floating platforms
-            {x: 300, y: 280, width: 100, height: 20},
-            {x: 500, y: 250, width: 100, height: 20},
-            {x: 150, y: 200, width: 80, height: 20},
-            {x: 650, y: 200, width: 120, height: 20},
-            {x: 800, y: 150, width: 100, height: 20},
-            
-            // Higher platforms
-            {x: 400, y: 120, width: 80, height: 20},
-            {x: 600, y: 80, width: 100, height: 20},
-            
-            // Goal platform
-            {x: 1000, y: 100, width: 100, height: 20}
-        ];
+        this.loadLevel(this.level);
+    }
+    
+    loadLevel(levelNumber) {
+        const levels = {
+            1: {
+                platforms: [
+                    // Ground platforms
+                    {x: 0, y: 350, width: 200, height: 50},
+                    {x: 250, y: 350, width: 150, height: 50},
+                    {x: 450, y: 350, width: 200, height: 50},
+                    {x: 700, y: 350, width: 150, height: 50},
+                    {x: 900, y: 350, width: 200, height: 50},
+                    
+                    // Floating platforms
+                    {x: 300, y: 280, width: 100, height: 20},
+                    {x: 500, y: 250, width: 100, height: 20},
+                    {x: 150, y: 200, width: 80, height: 20},
+                    {x: 650, y: 200, width: 120, height: 20},
+                    {x: 800, y: 150, width: 100, height: 20},
+                    
+                    // Higher platforms
+                    {x: 400, y: 120, width: 80, height: 20},
+                    {x: 600, y: 80, width: 100, height: 20},
+                    
+                    // Goal platform
+                    {x: 1000, y: 100, width: 100, height: 20}
+                ],
+                collectibles: [
+                    {x: 320, y: 250, width: 16, height: 16, collected: false},
+                    {x: 520, y: 220, width: 16, height: 16, collected: false},
+                    {x: 170, y: 170, width: 16, height: 16, collected: false},
+                    {x: 670, y: 170, width: 16, height: 16, collected: false},
+                    {x: 820, y: 120, width: 16, height: 16, collected: false},
+                    {x: 420, y: 90, width: 16, height: 16, collected: false},
+                    {x: 620, y: 50, width: 16, height: 16, collected: false},
+                    {x: 1050, y: 70, width: 16, height: 16, collected: false}
+                ],
+                width: 1200
+            },
+            2: {
+                platforms: [
+                    // Level 2 - More challenging layout
+                    {x: 0, y: 350, width: 150, height: 50},
+                    {x: 200, y: 300, width: 100, height: 20},
+                    {x: 350, y: 250, width: 80, height: 20},
+                    {x: 480, y: 200, width: 100, height: 20},
+                    {x: 630, y: 150, width: 80, height: 20},
+                    {x: 750, y: 200, width: 100, height: 20},
+                    {x: 900, y: 250, width: 80, height: 20},
+                    {x: 1020, y: 300, width: 100, height: 20},
+                    {x: 1170, y: 350, width: 150, height: 50},
+                    
+                    // Floating challenge platforms
+                    {x: 100, y: 180, width: 60, height: 15},
+                    {x: 300, y: 120, width: 60, height: 15},
+                    {x: 500, y: 80, width: 60, height: 15},
+                    {x: 700, y: 100, width: 60, height: 15},
+                    {x: 850, y: 120, width: 60, height: 15},
+                    
+                    // Goal platform
+                    {x: 1250, y: 100, width: 100, height: 20}
+                ],
+                collectibles: [
+                    {x: 220, y: 270, width: 16, height: 16, collected: false},
+                    {x: 370, y: 220, width: 16, height: 16, collected: false},
+                    {x: 500, y: 170, width: 16, height: 16, collected: false},
+                    {x: 650, y: 120, width: 16, height: 16, collected: false},
+                    {x: 770, y: 170, width: 16, height: 16, collected: false},
+                    {x: 920, y: 220, width: 16, height: 16, collected: false},
+                    {x: 120, y: 150, width: 16, height: 16, collected: false},
+                    {x: 320, y: 90, width: 16, height: 16, collected: false},
+                    {x: 520, y: 50, width: 16, height: 16, collected: false},
+                    {x: 720, y: 70, width: 16, height: 16, collected: false},
+                    {x: 1290, y: 70, width: 16, height: 16, collected: false}
+                ],
+                width: 1400
+            },
+            3: {
+                platforms: [
+                    // Level 3 - Expert level
+                    {x: 0, y: 350, width: 120, height: 50},
+                    {x: 180, y: 280, width: 60, height: 15},
+                    {x: 300, y: 220, width: 60, height: 15},
+                    {x: 420, y: 160, width: 60, height: 15},
+                    {x: 540, y: 100, width: 60, height: 15},
+                    {x: 660, y: 160, width: 60, height: 15},
+                    {x: 780, y: 220, width: 60, height: 15},
+                    {x: 900, y: 280, width: 60, height: 15},
+                    {x: 1020, y: 340, width: 120, height: 50},
+                    
+                    // Precision jumps
+                    {x: 1200, y: 300, width: 40, height: 15},
+                    {x: 1300, y: 250, width: 40, height: 15},
+                    {x: 1400, y: 200, width: 40, height: 15},
+                    {x: 1500, y: 150, width: 40, height: 15},
+                    
+                    // Goal platform
+                    {x: 1580, y: 80, width: 100, height: 20}
+                ],
+                collectibles: [
+                    {x: 200, y: 250, width: 16, height: 16, collected: false},
+                    {x: 320, y: 190, width: 16, height: 16, collected: false},
+                    {x: 440, y: 130, width: 16, height: 16, collected: false},
+                    {x: 560, y: 70, width: 16, height: 16, collected: false},
+                    {x: 680, y: 130, width: 16, height: 16, collected: false},
+                    {x: 800, y: 190, width: 16, height: 16, collected: false},
+                    {x: 920, y: 250, width: 16, height: 16, collected: false},
+                    {x: 1220, y: 270, width: 16, height: 16, collected: false},
+                    {x: 1320, y: 220, width: 16, height: 16, collected: false},
+                    {x: 1420, y: 170, width: 16, height: 16, collected: false},
+                    {x: 1520, y: 120, width: 16, height: 16, collected: false},
+                    {x: 1620, y: 50, width: 16, height: 16, collected: false}
+                ],
+                width: 1750
+            }
+        };
         
-        // Level boundaries
-        this.levelWidth = 1200;
+        const currentLevel = levels[levelNumber] || levels[1];
+        this.platforms = currentLevel.platforms;
+        this.collectibles = currentLevel.collectibles;
+        this.levelWidth = currentLevel.width;
         this.levelHeight = this.height;
     }
     
-    initCollectibles() {
-        this.collectibles = [
-            {x: 320, y: 250, width: 16, height: 16, collected: false},
-            {x: 520, y: 220, width: 16, height: 16, collected: false},
-            {x: 170, y: 170, width: 16, height: 16, collected: false},
-            {x: 670, y: 170, width: 16, height: 16, collected: false},
-            {x: 820, y: 120, width: 16, height: 16, collected: false},
-            {x: 420, y: 90, width: 16, height: 16, collected: false},
-            {x: 620, y: 50, width: 16, height: 16, collected: false},
-            {x: 1050, y: 70, width: 16, height: 16, collected: false}
-        ];
-    }
+
     
     initSounds() {
         // Initialize Web Audio Context
@@ -332,9 +416,30 @@ class SuperKiroWorld {
         // Check if player reached the goal (last platform)
         const goalPlatform = this.platforms[this.platforms.length - 1];
         if (this.player.x + this.player.width >= goalPlatform.x + goalPlatform.width) {
-            this.gameState = 'levelComplete';
             this.playSound('levelComplete');
+            this.nextLevel();
         }
+    }
+    
+    nextLevel() {
+        this.level++;
+        if (this.level > 3) {
+            // Game completed!
+            this.gameState = 'gameComplete';
+        } else {
+            // Load next level
+            this.loadLevel(this.level);
+            this.resetPlayerPosition();
+            this.camera.x = 0;
+            this.camera.y = 0;
+        }
+    }
+    
+    resetPlayerPosition() {
+        this.player.x = 100;
+        this.player.y = 200;
+        this.player.velocityX = 0;
+        this.player.velocityY = 0;
     }
     
     isColliding(rect1, rect2) {
@@ -362,8 +467,9 @@ class SuperKiroWorld {
         this.gameState = 'playing';
         this.score = 0;
         this.lives = 3;
+        this.level = 1;
         this.initPlayer();
-        this.initCollectibles();
+        this.loadLevel(this.level);
         this.camera.x = 0;
         this.camera.y = 0;
     }
@@ -447,8 +553,8 @@ class SuperKiroWorld {
             this.drawMessage('LOADING...', 'Preparing Super Kiro World');
         } else if (this.gameState === 'gameOver') {
             this.drawMessage('GAME OVER', 'Press SPACE to restart');
-        } else if (this.gameState === 'levelComplete') {
-            this.drawMessage('LEVEL COMPLETE!', 'Press SPACE to restart');
+        } else if (this.gameState === 'gameComplete') {
+            this.drawMessage('CONGRATULATIONS!', 'You completed all levels! Press SPACE to restart');
         }
     }
     
