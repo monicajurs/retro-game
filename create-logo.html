@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Kiro Logo</title>
+</head>
+<body>
+    <canvas id="logoCanvas" width="64" height="64" style="border: 1px solid #ccc;"></canvas>
+    <br>
+    <button onclick="downloadLogo()">Download Kiro Logo</button>
+    
+    <script>
+        const canvas = document.getElementById('logoCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Create Kiro logo
+        function createKiroLogo() {
+            // Clear canvas
+            ctx.clearRect(0, 0, 64, 64);
+            
+            // Background circle
+            ctx.fillStyle = '#790ECB';
+            ctx.beginPath();
+            ctx.arc(32, 32, 30, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Inner circle
+            ctx.fillStyle = '#9D4EDD';
+            ctx.beginPath();
+            ctx.arc(32, 32, 24, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Letter K
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 28px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('K', 32, 32);
+            
+            // Add some sparkle
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(20, 20, 2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(44, 24, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(24, 44, 1, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
+        function downloadLogo() {
+            const link = document.createElement('a');
+            link.download = 'Kiro-logo.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Create the logo
+        createKiroLogo();
+    </script>
+</body>
+</html>

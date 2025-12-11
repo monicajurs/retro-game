@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Kiro World</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            color: white;
+        }
+        
+        #gameContainer {
+            text-align: center;
+            background: #000;
+            border: 3px solid #790ECB;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(121, 14, 203, 0.3);
+        }
+        
+        #gameCanvas {
+            border: 2px solid #333;
+            background: linear-gradient(180deg, #87CEEB 0%, #98FB98 100%);
+        }
+        
+        #gameUI {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #790ECB;
+            font-weight: bold;
+        }
+        
+        .controls {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <h1 style="color: #790ECB; margin-bottom: 10px;">Super Kiro World</h1>
+        <canvas id="gameCanvas" width="800" height="400"></canvas>
+        <div id="gameUI">
+            <div>Score: <span id="score">0</span></div>
+            <div>Lives: <span id="lives">3</span></div>
+            <div>Level: <span id="level">1</span></div>
+        </div>
+        <div class="controls">
+            Use ARROW KEYS or WASD to move and jump • SPACE to restart
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
